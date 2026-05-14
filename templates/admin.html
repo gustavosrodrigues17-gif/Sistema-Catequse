@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrador</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+    Painel do Administrador
+</header>
+
+<nav>
+    <a href="/admin">Home</a>
+    <a href="/relatorio">Relatório</a>
+    <a href="/deslogar">Sair</a>
+</nav>
+
+<div class="container">
+
+    <!-- CATEQUISTA -->
+    <div class="card">
+
+        <h2>Cadastrar Catequista</h2>
+
+        <form action="/cadastrar_catequista" method="POST">
+
+            <input
+                type="text"
+                name="nome"
+                placeholder="Nome"
+                required
+            >
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email"
+                required
+            >
+
+            <input
+                type="password"
+                name="senha"
+                placeholder="Senha"
+                required
+            >
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- TURMA -->
+    <div class="card">
+
+        <h2>Cadastrar Turma</h2>
+
+        <form action="/cadastrar_turma" method="POST">
+
+            <input
+                type="text"
+                name="nome"
+                placeholder="Nome da Turma"
+                required
+            >
+
+            <select name="catequista_id" multiple> required>
+
+                {% for c in catequistas %}
+
+                <option value="{{c[0]}}">
+                    {{c[1]}}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- CRIANÇA -->
+    <div class="card">
+
+        <h2>Cadastrar Criança</h2>
+
+        <form action="/cadastrar_crianca" method="POST">
+
+            <input
+                type="text"
+                name="nome"
+                placeholder="Nome da Criança"
+                required
+            >
+
+            <select name="turma_id" required>
+
+                {% for t in turmas %}
+
+                <option value="{{t[0]}}">
+                    {{t[1]}}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- TABELA -->
+    <div class="card">
+
+        <h2>Crianças Cadastradas</h2>
+
+        <div class="table-responsive">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Nome</th>
+                        <th>Ações</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for c in criancas %}
+
+                    <tr>
+
+                        <td>{{c[1]}}</td>
+
+                        <td>
+
+                            <a href="/editar_crianca/{{c[0]}}">
+                                <button class="btn-editar">
+                                    Editar
+                                </button>
+                            </a>
+
+                            <a
+                                href="/excluir_crianca/{{c[0]}}"
+                                onclick="return confirm('Tem certeza que deseja excluir?')"
+                            >
+
+                                <button class="btn-excluir">
+                                    Excluir
+                                </button>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
